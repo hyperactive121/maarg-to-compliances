@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAARG | A Path to Compliant India</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Brand Colors based on the Logo Theme */
+            --saffron: #FF9933;
+            --navy: #000080;
+            --green: #138808;
+            --white: #FFFFFF;
+            
+            /* Theme Colors */
+            --bg-color: #f7f9fc;
+            --text-main: #1a1f24;
+            --text-secondary: #5a6473;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --gradient-1: linear-gradient(135deg, rgba(255,153,51,0.1), rgba(19,136,8,0.1));
+            
+            /* Typography */
+            --font-main: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: var(--gradient-1);
+            background-attachment: fixed;
+        }
+
+        /* Utility */
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: padding 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo CSS Implementation */
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-main {
+            font-size: 2.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+            font-family: var(--font-main);
+        }
+
+        .logo-hi {
+            color: var(--saffron);
+        }
+
+        .logo-dash {
+            color: var(--navy);
+            margin: 0 4px;
+        }
+
+        .logo-en {
+            color: var(--green);
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--navy);
+            text-transform: uppercase;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--navy);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+
+        .nav-links a:hover::after {
+            width: 30%;
+        }
+
+        .btn-contact {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 128, 0.15);
+        }
+        
+        .btn-contact::after {
+            display: none;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(0, 0, 128, 0.25);
+            background: #0000b3;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 0 6rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,153,51,0.08) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(19,136,8,0.05) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 0, 128, 0.05);
+            color: var(--navy);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 0, 128, 0.1);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+            animation: slideUp 1s ease;
+        }
+
+        .hero h1 span {
+            color: var(--saffron);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: slideUp 1.2s ease;
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            z-index: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 128, 0.08);
+            border-color: rgba(0, 0, 128, 0.1);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 128, 0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:nth-child(even):hover .card-icon {
+            background: var(--saffron);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .card:nth-child(odd):hover .card-icon {
+            background: var(--green);
+            color: white;
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--navy);
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03));
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 300;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            color: var(--saffron);
+        }
+
+        /* Footer */
+        footer {
+            background: #02021a;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .about .badge-accent {
+            display: inline-block;
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--saffron);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0 auto 1.5rem;
+            align-self: center;
+        }
+
+        .about p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        .about p:first-of-type {
+            font-size: 1.25rem;
+            color: var(--navy);
+            font-weight: 400;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; } /* Could add a hamburger menu functionality if needed */
+            .contact-info { flex-direction: column; gap: 1.5rem; align-items: center; }
+            .contact-item { width: 100%; max-width: 350px; justify-content: center; }
+            .about p { text-align: left; }
+            .about p:first-of-type { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container header-content">
+            <!-- Logo Section styled as image representation -->
+            <a href="#" class="logo-container">
+                <div class="logo-main">
+                    <span class="logo-hi">मा</span>
+                    <span class="logo-dash">-</span>
+                    <span class="logo-en">ARG</span>
+                </div>
+                <div class="logo-sub">A Path To Compliant India</div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="btn-contact">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">Professional Consulting Services</div>
+            <h1>Navigating complexities,<br>building <span>compliance.</span></h1>
+            <p>Empowering businesses and individuals across India with premier financial planning, accounting, and comprehensive tax advisory solutions.</p>
+        </div>
+    </section>
+
+    <!-- Services Grid section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Expertise</h2>
+                <p>Comprehensive financial and tax services customized for your success</p>
+            </div>
+            
+            <div class="grid">
+                <!-- Service 1 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>Tax Law</h3>
+                    <p>Expert legal guidance to navigate complex tax codes, ensuring absolute compliance and minimized liabilities for your enterprise.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Financial Planning</h3>
+                    <p>Strategic roadmaps tailored to your corporate or personal aspirations, securing a clear path toward sustainable wealth creation.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>Personal Tax Planning</h3>
+                    <p>Proactive strategies to optimize personal income streams while deeply adhering to the latest Indian taxation regulations.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3>Financial Accounting</h3>
+                    <p>Meticulous bookkeeping and reporting structures that provide crystal-clear visibility into your financial health and trajectory.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                    <h3>Financial Consulting</h3>
+                    <p>Actionable, data-driven advice resolving your multifaceted structural challenges and driving business profitability.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-comments-dollar"></i></div>
+                    <h3>Tax Advisory</h3>
+                    <p>Forward-thinking advisory services anticipating regulatory shifts and structuring your operations for maximum tax efficiency.</p>
+                </div>
+                
+                <!-- Service 7 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>Accounting</h3>
+                    <p>End-to-end accounting solutions ensuring that every transaction is impeccably recorded, audited, and compliant.</p>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3>Financial Analysis</h3>
+                    <p>Deep-dive analytics to interpret your operational metrics, providing a foundation for informed, high-impact business decisions.</p>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Financial Advisory</h3>
+                    <p>Holistic strategies connecting global best practices with local market realities to safeguard and aggressively grow your assets.</p>
+                </div>
+
+                <!-- Service 10 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Startup Law</h3>
+                    <p>Comprehensive legal structuring, funding compliance, and advisory to propel emerging businesses from inception to market leadership.</p>
+                </div>
+
+                <!-- Service 11 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-industry"></i></div>
+                    <h3>MSME Services</h3>
+                    <p>Dedicated support and regulatory guidance tailored to empower and scale Micro, Small, and Medium Enterprises.</p>
+                </div>
+
+                <!-- Service 12 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-book-atlas"></i></div>
+                    <h3>International Accounting</h3>
+                    <p>Standardized accounting cross-border aligning with precise global financial reporting requirements and multi-currency frameworks.</p>
+                </div>
+
+                <!-- Service 13 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                    <h3>FEMA Compliances</h3>
+                    <p>Expert consultation on foreign exchange regulations to confidently secure and streamline your international transactions.</p>
+                </div>
+
+                <!-- Service 14 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <h3>GST Services</h3>
+                    <p>Seamless Goods and Services Tax registration, filing, and audit assistance to maintain perfect alignment with modern Indian tax laws.</p>
+                </div>
+
+                <!-- Service 15 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <h3>Personal Financial Tools</h3>
+                    <p>Access intuitive self-assessment modules and advanced calculators designed to help you proactively manage and optimize your personal wealth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="badge-accent">Who We Are</div>
+                <h2>Strategic Partners in Your Growth</h2>
+                
+                <p>We are a consulting firm delivering integrated solutions across tax, finance, and business advisory. With expertise in Tax Law, Financial Planning, and Financial Accounting, we help individuals and businesses navigate financial complexities with clarity and confidence.</p>
+                
+                <p>Our services cover Personal Tax Planning, Tax Advisory, Financial Consulting, Financial Analysis, and Financial Tools, ensuring compliance while optimizing financial outcomes. We also provide end-to-end support in GST, FEMA, and MSME compliances, helping businesses stay fully aligned with regulatory requirements.</p>
+                
+                <p>Through our Financial Advisory, we help clients build sustainable wealth, manage risks, and align strategies with long-term goals.</p>
+                
+                <p>For startups, we offer focused support in Startup Law, structuring, and financial planning, enabling founders to build compliant and scalable businesses from day one.</p>
+                
+                <p>We go beyond traditional accounting by acting as strategic partners—driving efficiency, clarity, and measurable growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Ready to plan your financial future?</h2>
+            <p style="color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto;">Connect with MAARG's seasoned experts to lay the groundwork for your long-term success in India's dynamic economy.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fa-regular fa-envelope"></i>
+                    <a href="mailto:maargofficial@gmail.com">maargofficial@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MAARG Consulting | A Path To Compliant India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Simple Interactivity -->
+    <script>
+        // Shrink header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0.8rem 0';
+            } else {
+                header.style.padding = '1.5rem 0';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
